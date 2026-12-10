@@ -26,7 +26,7 @@ class _CalendarPageState extends State<CalendarPage> {
         ..sort((a, b) => b.date.compareTo(a.date));
 
   String _formatDate(DateTime date) =>
-      '\${date.day.toString().padLeft(2, '0')}/\${date.month.toString().padLeft(2, '0')}/\${date.year}';
+      '${date.day.toString().padLeft(2, '0')}/${date.month.toString().padLeft(2, '0')}/${date.year}';
 
   Future<void> _openEntry(DiaryEntry entry) async {
     await Navigator.push<void>(
@@ -44,7 +44,7 @@ class _CalendarPageState extends State<CalendarPage> {
       stream: _repository.getEntries(user.uid),
       builder: (context, snapshot) {
         if (snapshot.hasError) {
-          return Center(child: Text('Could not load diary entries: \${snapshot.error}'));
+          return Center(child: Text('Could not load diary entries: ${snapshot.error}'));
         }
         if (!snapshot.hasData) return const Center(child: CircularProgressIndicator());
 
@@ -75,10 +75,10 @@ class _CalendarPageState extends State<CalendarPage> {
               child: Row(
                 children: [
                   Expanded(
-                    child: Text('Entries for \${_formatDate(_selectedDay)}',
+                    child: Text('Entries for ${_formatDate(_selectedDay)}',
                       style: Theme.of(context).textTheme.titleMedium),
                   ),
-                  Text('\${selectedEntries.length}'),
+                  Text('${selectedEntries.length}'),
                 ],
               ),
             ),
