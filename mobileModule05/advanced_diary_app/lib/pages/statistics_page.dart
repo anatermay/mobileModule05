@@ -23,7 +23,7 @@ class StatisticsPage extends StatelessWidget {
       stream: DiaryRepository().getEntries(user.uid),
       builder: (context, snapshot) {
         if (snapshot.hasError) {
-          return Center(child: Text('Could not load statistics: \${snapshot.error}'));
+          return Center(child: Text('Could not load statistics: ${snapshot.error}'));
         }
         if (!snapshot.hasData) return const Center(child: CircularProgressIndicator());
 
@@ -40,7 +40,7 @@ class StatisticsPage extends StatelessWidget {
               child: ListTile(
                 leading: const Icon(Icons.book_outlined),
                 title: const Text('Total diary entries'),
-                trailing: Text('\${entries.length}', style: Theme.of(context).textTheme.titleLarge),
+                trailing: Text('${entries.length}', style: Theme.of(context).textTheme.titleLarge),
               ),
             ),
             const SizedBox(height: 24),
@@ -60,7 +60,7 @@ class StatisticsPage extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(item.key),
-                          Text('\${(ratio * 100).toStringAsFixed(1)}%'),
+                          Text('${(ratio * 100).toStringAsFixed(1)}%'),
                         ],
                       ),
                       const SizedBox(height: 6),
