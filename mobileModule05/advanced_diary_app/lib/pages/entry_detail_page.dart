@@ -8,7 +8,7 @@ class EntryDetailPage extends StatelessWidget {
   const EntryDetailPage({super.key, required this.entry});
 
   String _formatDate(DateTime date) =>
-      '\${date.day.toString().padLeft(2, '0')}/\${date.month.toString().padLeft(2, '0')}/\${date.year}';
+      '${date.day.toString().padLeft(2, '0')}/${date.month.toString().padLeft(2, '0')}/${date.year}';
 
   Future<void> _deleteEntry(BuildContext context) async {
     final confirmed = await showDialog<bool>(
@@ -91,7 +91,7 @@ class EntryDetailPage extends StatelessWidget {
               const SizedBox(height: 32),
               Divider(color: colors.secondary),
               const SizedBox(height: 12),
-              Text('Written by \${entry.email}', style: typography.bodySmall),
+              Text('Written by ${entry.email}', style: typography.bodySmall),
             ],
           ),
         ),
