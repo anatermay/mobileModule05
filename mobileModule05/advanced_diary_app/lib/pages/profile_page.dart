@@ -25,8 +25,11 @@ class ProfilePage extends StatelessWidget {
     AvailableThemes.threedaysgrace => 'Three Days Grace',
   };
 
-  String _formatDate(DateTime date) =>
-      '\${date.day.toString().padLeft(2, '0')}/\${date.month.toString().padLeft(2, '0')}/\${date.year}';
+  String _formatDate(DateTime date) {
+    final day = date.day.toString().padLeft(2, '0');
+    final month = date.month.toString().padLeft(2, '0');
+    return '$day/$month/${date.year}';
+  }
 
   Map<String, int> _feelingCounts(List<DiaryEntry> entries) {
     final counts = <String, int>{};
@@ -137,7 +140,7 @@ class ProfilePage extends StatelessWidget {
       stream: DiaryRepository().getEntries(user.uid),
       builder: (context, snapshot) {
         if (snapshot.hasError) {
-          return Center(child: Text('Could not load diary entries: \${snapshot.error}'));
+          return Center(child: Text('Could not load diary entries: ${snapshot.error}'));
         }
         if (!snapshot.hasData) return const Center(child: CircularProgressIndicator());
 
@@ -181,7 +184,7 @@ class ProfilePage extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text('MY LATEST ENTRIES', style: typography.titleMedium),
-                  Text('\${entries.length} total', style: typography.labelLarge),
+                  Text('${entries.length} total', style: typography.labelLarge),
                 ],
               ),
               const SizedBox(height: 8),
@@ -195,7 +198,7 @@ class ProfilePage extends StatelessWidget {
                   child: ListTile(
                     leading: const Icon(Icons.menu_book_outlined),
                     title: Text(entry.title, maxLines: 1, overflow: TextOverflow.ellipsis),
-                    subtitle: Text('\${_formatDate(entry.date)} · \${entry.feeling}'),
+                    subtitle: Text('${_formatDate(entry.date)} · ${entry.feeling}'),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () => _openEntry(context, entry),
                   ),
@@ -223,7 +226,7 @@ class ProfilePage extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(item.key),
-                            Text('\${(ratio * 100).toStringAsFixed(1)}%'),
+                            Text('${(ratio * 100).toStringAsFixed(1)}%'),
                           ],
                         ),
                         const SizedBox(height: 6),
