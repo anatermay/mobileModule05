@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart' as legacy;
 import 'package:table_calendar/table_calendar.dart';
 
 import 'package:advanced_diary_app/models/diary_entry.dart';
@@ -51,56 +53,60 @@ class _CalendarPageState extends State<CalendarPage> {
         final entries = snapshot.data!;
         final selectedEntries = _entriesForDay(entries, _selectedDay);
 
-        return Column(
-          children: [
-            TableCalendar<DiaryEntry>(
-              firstDay: DateTime(2000),
-              lastDay: DateTime(2100),
-              focusedDay: _focusedDay,
-              selectedDayPredicate: (day) => _sameDate(day, _selectedDay),
-              eventLoader: (day) => _entriesForDay(entries, day),
-              calendarFormat: CalendarFormat.month,
-              startingDayOfWeek: StartingDayOfWeek.monday,
-              onDaySelected: (selectedDay, focusedDay) {
-                setState(() {
-                  _selectedDay = selectedDay;
-                  _focusedDay = focusedDay;
-                });
-              },
-              onPageChanged: (focusedDay) => _focusedDay = focusedDay,
-            ),
-            const Divider(height: 1),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text('Entries for ${_formatDate(_selectedDay)}',
-                      style: Theme.of(context).textTheme.titleMedium),
-                  ),
-                  Text('${selectedEntries.length}'),
-                ],
+        return Material(
+          child: Column(
+            children: [
+              legacy.Material(
+                child: TableCalendar<DiaryEntry>(
+                  firstDay: DateTime(2000),
+                  lastDay: DateTime(2100),
+                  focusedDay: _focusedDay,
+                  selectedDayPredicate: (day) => _sameDate(day, _selectedDay),
+                  eventLoader: (day) => _entriesForDay(entries, day),
+                  calendarFormat: CalendarFormat.month,
+                  startingDayOfWeek: StartingDayOfWeek.monday,
+                  onDaySelected: (selectedDay, focusedDay) {
+                    setState(() {
+                      _selectedDay = selectedDay;
+                      _focusedDay = focusedDay;
+                    });
+                  },
+                  onPageChanged: (focusedDay) => _focusedDay = focusedDay,
+                ),
               ),
-            ),
-            Expanded(
-              child: selectedEntries.isEmpty
-                ? const Center(child: Text('No entries for this date.'))
-                : ListView.builder(
-                    itemCount: selectedEntries.length,
-                    itemBuilder: (context, index) {
-                      final entry = selectedEntries[index];
-                      return ListTile(
-                        leading: const Icon(Icons.menu_book_outlined),
-                        title: Text(entry.title),
-                        subtitle: Text(entry.feeling),
-                        trailing: const Icon(Icons.chevron_right),
-                        onTap: () => _openEntry(entry),
-                      );
-                    },
-                  ),
-            ),
-          ],
-        );
+              const Divider(height: 1),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text('Entries for ${_formatDate(_selectedDay)}',
+                        style: Theme.of(context).textTheme.titleMedium),
+                    ),
+                    Text('${selectedEntries.length}'),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: selectedEntries.isEmpty
+                  ? const Center(child: Text('No entries for this date.'))
+                  : ListView.builder(
+                      itemCount: selectedEntries.length,
+                      itemBuilder: (context, index) {
+                        final entry = selectedEntries[index];
+                        return ListTile(
+                          leading: const Icon(Icons.menu_book_outlined),
+                          title: Text(entry.title),
+                          subtitle: Text(entry.feeling),
+                          trailing: const Icon(Icons.chevron_right),
+                          onTap: () => _openEntry(entry),
+                        );
+                      },
+                    ),
+              ),
+            ],
+          )
+          );
       },
     );
   }

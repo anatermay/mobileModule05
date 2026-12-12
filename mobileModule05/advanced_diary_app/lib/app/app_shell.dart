@@ -45,7 +45,7 @@ class _AppShellState extends State<AppShell> {
   static const List<String> _titles = [
     'My Profile',
     'My Diary',
-    'Calendar',
+    'Agenda',
     'Statistics'
   ];
 
@@ -253,7 +253,7 @@ class _AppShellState extends State<AppShell> {
           NavigationDestination(
             icon: Icon(Icons.calendar_month_outlined),
             selectedIcon: Icon(Icons.calendar_month),
-            label: 'Calendar',
+            label: 'Agenda',
           ),
           NavigationDestination(
             icon: Icon(Icons.pie_chart_outline),
